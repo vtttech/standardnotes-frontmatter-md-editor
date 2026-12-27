@@ -1,0 +1,493 @@
+/* Colours and fonts come from the active Standard Notes theme where it sets them. */
+:root {
+	--bg: var(--sn-stylekit-editor-background-color, var(--sn-stylekit-background-color, #ffffff));
+	--fg: var(--sn-stylekit-editor-foreground-color, var(--sn-stylekit-foreground-color, #1a1a1a));
+	--muted: var(--sn-stylekit-neutral-color, #8a8a8a);
+	--border: var(--sn-stylekit-border-color, #e3e3e3);
+	--bar-bg: var(--sn-stylekit-contrast-background-color, #f6f6f6);
+	--ok: var(--sn-stylekit-success-color, #2b9612);
+	--warn: var(--sn-stylekit-warning-color, #b57b00);
+	--danger: var(--sn-stylekit-danger-color, #cc2128);
+	--info: var(--sn-stylekit-info-color, #086dd6);
+	--sans: var(--sn-stylekit-sans-serif-font, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif);
+	--mono: var(--sn-stylekit-monospace-font, ui-monospace, Menlo, Consolas, monospace);
+	--size: var(--sn-stylekit-font-size-editor, 16px);
+}
+
+* {
+	box-sizing: border-box;
+}
+
+html,
+body {
+	height: 100%;
+	margin: 0;
+}
+
+body {
+	display: flex;
+	flex-direction: column;
+	background: var(--bg);
+	color: var(--fg);
+	font-family: var(--sans);
+}
+
+#top {
+	display: flex;
+	flex: none;
+	align-items: stretch;
+	border-bottom: 1px solid var(--border);
+	background: var(--bar-bg);
+}
+
+#mode,
+#find-open {
+	flex: none;
+	padding: 0 14px;
+	border: 0;
+	border-left: 1px solid var(--border);
+	background: transparent;
+	color: var(--info);
+	font: inherit;
+	font-size: 13px;
+	font-weight: 600;
+	cursor: pointer;
+}
+
+#bar {
+	display: flex;
+	flex: 1;
+	align-items: center;
+	gap: 8px;
+	min-width: 0;
+	min-height: 34px;
+	padding: 6px 14px;
+	border: 0;
+	background: transparent;
+	color: var(--fg);
+	font: inherit;
+	font-size: 13px;
+	text-align: left;
+	cursor: pointer;
+}
+
+#bar-summary {
+	display: flex;
+	flex: 1;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px;
+	min-width: 0;
+}
+
+#bar-action {
+	flex: none;
+	color: var(--info);
+	font-weight: 600;
+}
+
+.badge {
+	padding: 1px 8px;
+	border: 1px solid currentColor;
+	border-radius: 10px;
+	font-size: 12px;
+	white-space: nowrap;
+}
+
+.badge-ok {
+	color: var(--ok);
+}
+
+.badge-read-only {
+	color: var(--warn);
+}
+
+.badge-no-access {
+	color: var(--danger);
+}
+
+.badge-unknown,
+.badge-none {
+	color: var(--muted);
+}
+
+.pairs {
+	overflow: hidden;
+	color: var(--muted);
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.muted {
+	color: var(--muted);
+}
+
+#fm-panel {
+	border-bottom: 1px solid var(--border);
+	background: var(--bar-bg);
+}
+
+#fm {
+	display: block;
+	width: 100%;
+	min-height: 90px;
+	padding: 10px 14px;
+	border: 0;
+	background: transparent;
+	color: var(--fg);
+	font-family: var(--mono);
+	font-size: 13px;
+	line-height: 1.5;
+	resize: vertical;
+}
+
+#fm-error {
+	margin: 0;
+	padding: 0 14px 8px;
+	color: var(--danger);
+	font-size: 12px;
+}
+
+#version {
+	margin: 0;
+	padding: 0 14px 6px;
+	color: var(--muted);
+	font-size: 11px;
+	text-align: right;
+}
+
+/* Find and replace bar */
+#find {
+	flex: none;
+	padding: 6px 10px;
+	border-bottom: 1px solid var(--border);
+	background: var(--bar-bg);
+	font-size: 13px;
+}
+
+.find-row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px;
+}
+
+.find-row + .find-row {
+	margin-top: 6px;
+}
+
+#find input[type="text"] {
+	flex: 1 1 90px;
+	min-width: 0;
+	padding: 4px 8px;
+	border: 1px solid var(--border);
+	border-radius: 4px;
+	background: var(--bg);
+	color: var(--fg);
+	font: inherit;
+}
+
+#find input[type="text"]:focus {
+	outline: 1px solid var(--info);
+}
+
+#find button {
+	padding: 3px 8px;
+	border: 1px solid var(--border);
+	border-radius: 4px;
+	background: var(--bg);
+	color: var(--fg);
+	font: inherit;
+	cursor: pointer;
+}
+
+#find-count {
+	min-width: 4.5em;
+	color: var(--muted);
+	font-size: 12px;
+	white-space: nowrap;
+}
+
+.find-case {
+	display: flex;
+	align-items: center;
+	gap: 4px;
+	color: var(--muted);
+	font-size: 12px;
+	white-space: nowrap;
+	cursor: pointer;
+}
+
+.find-match {
+	border-radius: 2px;
+	background: color-mix(in srgb, var(--warn) 30%, transparent);
+}
+
+.find-current {
+	background: color-mix(in srgb, var(--warn) 65%, transparent);
+	outline: 1px solid var(--warn);
+}
+
+#notice {
+	flex: none;
+	margin: 0;
+	padding: 6px 14px;
+	border-bottom: 1px solid var(--border);
+	color: var(--warn);
+	font-size: 12px;
+}
+
+/* The markdown text, with a layer behind it that draws find highlights. */
+#body-wrap {
+	position: relative;
+	flex: 1;
+	overflow: hidden;
+	background: var(--bg);
+}
+
+#body,
+#body-marks {
+	padding: 14px;
+	font-family: var(--sans);
+	font-size: var(--size);
+	line-height: 1.6;
+	tab-size: 4;
+	white-space: pre-wrap;
+	overflow-wrap: break-word;
+}
+
+#body {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	border: 0;
+	background: transparent;
+	color: var(--fg);
+	resize: none;
+}
+
+#body-marks {
+	position: absolute;
+	top: 0;
+	left: 0;
+	color: transparent;
+	pointer-events: none;
+}
+
+#body-marks mark {
+	color: transparent;
+}
+
+/* Visual editor (Milkdown / ProseMirror) */
+#visual {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	overflow-y: auto;
+	font-size: var(--size);
+	line-height: 1.6;
+	overflow-wrap: break-word;
+}
+
+#visual .milkdown {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+}
+
+.ProseMirror {
+	position: relative;
+	flex: 1;
+	padding: 14px 18px 40px;
+	outline: none;
+	white-space: pre-wrap;
+	word-wrap: break-word;
+	font-variant-ligatures: none;
+	font-feature-settings: "liga" 0;
+}
+
+.ProseMirror pre {
+	white-space: pre-wrap;
+}
+
+.ProseMirror-hideselection *::selection {
+	background: transparent;
+}
+
+.ProseMirror-hideselection {
+	caret-color: transparent;
+}
+
+.ProseMirror-selectednode {
+	outline: 2px solid var(--info);
+}
+
+/* Shown while the note is empty */
+#visual.is-empty .ProseMirror > p:first-child::before {
+	position: absolute;
+	color: var(--muted);
+	content: var(--placeholder, "");
+	pointer-events: none;
+}
+
+.markdown > :first-child {
+	margin-top: 0;
+}
+
+.markdown h1,
+.markdown h2,
+.markdown h3,
+.markdown h4,
+.markdown h5,
+.markdown h6 {
+	margin: 1.2em 0 0.5em;
+	line-height: 1.25;
+}
+
+.markdown h1 {
+	font-size: 1.7em;
+}
+
+.markdown h2 {
+	padding-bottom: 0.2em;
+	border-bottom: 1px solid var(--border);
+	font-size: 1.4em;
+}
+
+.markdown h3 {
+	font-size: 1.2em;
+}
+
+.markdown p,
+.markdown ul,
+.markdown ol,
+.markdown table,
+.markdown pre,
+.markdown blockquote {
+	margin: 0 0 0.9em;
+}
+
+.markdown ul,
+.markdown ol {
+	padding-left: 1.6em;
+}
+
+.markdown li[data-item-type="task"] {
+	list-style: none;
+}
+
+.markdown li[data-item-type="task"] > .milkdown-task-checkbox {
+	float: left;
+	margin: 0.35em 0 0 -1.4em;
+	cursor: pointer;
+}
+
+.markdown li > p {
+	margin: 0;
+}
+
+.markdown li[data-checked="true"] > p {
+	color: var(--muted);
+	text-decoration: line-through;
+}
+
+.markdown a {
+	color: var(--info);
+	/* A link that isn't opened (see visual.ts) puts the cursor in the text. */
+	cursor: text;
+}
+
+/* Web and email links open in a new tab when clicked. */
+.markdown a[href^="http://"],
+.markdown a[href^="https://"],
+.markdown a[href^="mailto:"] {
+	cursor: pointer;
+}
+
+/* Raw HTML in a note is shown as its source, never run. */
+.markdown [data-type="html"] {
+	padding: 0.1em 0.35em;
+	border-radius: 4px;
+	background: var(--bar-bg);
+	color: var(--muted);
+	font-family: var(--mono);
+	font-size: 0.9em;
+}
+
+.markdown .wikilink {
+	color: var(--info);
+	border-bottom: 1px dashed currentColor;
+}
+
+.markdown code {
+	padding: 0.1em 0.35em;
+	border-radius: 4px;
+	background: var(--bar-bg);
+	font-family: var(--mono);
+	font-size: 0.9em;
+}
+
+.markdown pre {
+	overflow-x: auto;
+	padding: 10px 12px;
+	border-radius: 6px;
+	background: var(--bar-bg);
+}
+
+.markdown pre code {
+	padding: 0;
+	background: none;
+}
+
+.markdown blockquote {
+	padding-left: 1em;
+	border-left: 3px solid var(--border);
+	color: var(--muted);
+}
+
+.markdown table {
+	display: block;
+	overflow-x: auto;
+	border-collapse: collapse;
+}
+
+.markdown th,
+.markdown td {
+	padding: 5px 10px;
+	border: 1px solid var(--border);
+}
+
+.markdown th {
+	background: var(--bar-bg);
+}
+
+.markdown td > p,
+.markdown th > p {
+	margin: 0;
+}
+
+.markdown .selectedCell {
+	background: color-mix(in srgb, var(--info) 15%, transparent);
+}
+
+.markdown hr {
+	border: 0;
+	border-top: 1px solid var(--border);
+}
+
+.markdown img {
+	max-width: 100%;
+}
+
+textarea:focus {
+	outline: none;
+}
+
+textarea[readonly] {
+	cursor: default;
+}
+
+[hidden] {
+	display: none !important;
+}
